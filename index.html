@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF7F2" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>我们的珠海纪念日 · 专属浪漫点单</title>
+  <meta name="description" content="扫码开启我们的珠海纪念日：先挑一款心动的酒店布置，再勾选想一起去的珠海浪漫地点。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- ==================== VIEW 1: QR INVITATION COVER ==================== -->
+    <section id="view-cover" class="view cover-page" aria-label="纪念日扫码邀请函">
+      <div class="invitation-card">
+        <div class="kicker">
+          <span class="kicker-dot"></span>
+          <span>OUR ANNIVERSARY · ZHUHAI</span>
+          <span class="kicker-dot"></span>
+        </div>
+
+        <h1 class="cover-title">亲爱的，扫一扫开启<br />我们的珠海纪念日</h1>
+        <p class="cover-subtitle">
+          这次不是扫码点菜啦，是把纪念日的房间布置和珠海约会行程，全部交给你来点单
+        </p>
+
+        <div class="qr-stage">
+          <span class="qr-stage-corner tl"></span>
+          <span class="qr-stage-corner tr"></span>
+          <span class="qr-stage-corner bl"></span>
+          <span class="qr-stage-corner br"></span>
+          <img id="qr-img" class="qr-img" alt="扫码开启珠海纪念日选择页" />
+        </div>
+
+        <p class="qr-hint">微信内<strong>长按识别二维码</strong>，或直接点击下方按钮开启</p>
+
+        <div class="feature-pills">
+          <span class="feature-pill">🕯️ 酒店布置 · 6 选 1</span>
+          <span class="feature-pill">🌊 珠海游玩 · 8 处多选</span>
+        </div>
+
+        <button id="btn-enter-pick" class="btn-primary" type="button">
+          <span>直接开启纪念日点单</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <div class="btn-secondary-row">
+          <button id="btn-qr-poster" class="btn-ghost" type="button">保存二维码海报</button>
+          <button id="btn-copy-cover" class="btn-ghost" type="button">复制分享链接</button>
+        </div>
+
+        <div class="cover-footnote">RESERVED EXCLUSIVELY FOR MY FAVORITE PERSON</div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: INTERACTIVE PICKER ==================== -->
+    <section id="view-picker" class="view picker-page" aria-label="纪念日选择页">
+      <header class="sticky-header">
+        <div class="header-top">
+          <button id="btn-back-cover" class="icon-btn" type="button">← 二维码</button>
+          <div class="header-brand">
+            <div class="header-brand-main">珠海纪念日点单</div>
+            <div class="header-brand-sub">ANNIVERSARY CONCIERGE</div>
+          </div>
+          <button id="btn-reset-pick" class="icon-btn" type="button">重置</button>
+        </div>
+
+        <nav class="step-tabs" aria-label="选择步骤">
+          <button id="tab-hotel" class="step-tab is-current" type="button" data-scroll="#section-hotel">
+            <span>① 酒店布置</span>
+            <span id="badge-hotel" class="step-badge">未选</span>
+          </button>
+          <button id="tab-spots" class="step-tab" type="button" data-scroll="#section-spots">
+            <span>② 珠海游玩</span>
+            <span id="badge-spots" class="step-badge">0 处</span>
+          </button>
+        </nav>
+      </header>
+
+      <div class="picker-hero">
+        <div class="picker-hero-card">
+          <div>
+            <h2 class="picker-hero-title">把你喜欢的浪漫都选上吧</h2>
+            <p class="picker-hero-desc">先为纪念日当晚挑 1 款心动的酒店房间布置，再尽情勾选珠海想一起打卡的地方</p>
+          </div>
+          <div class="hero-seal" aria-hidden="true">💌</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: HOTEL DECOR (SINGLE SELECT) -->
+      <section id="section-hotel" class="section-block" aria-labelledby="heading-hotel">
+        <div class="section-head">
+          <div>
+            <span class="section-step-tag">STEP 01 · HOTEL DECORATION</span>
+            <h2 id="heading-hotel" class="section-title">纪念日酒店布置</h2>
+          </div>
+          <span class="section-rule rule-single">多选一 · 必选 1 款</span>
+        </div>
+        <p class="section-lead">点击卡片即可选中，点左下角「大图」可放大欣赏实景氛围细节</p>
+
+        <div id="hotel-grid" class="hotel-grid" role="radiogroup" aria-label="纪念日酒店布置多选一"></div>
+
+        <div id="hotel-selected-banner" class="selected-banner">
+          <span id="hotel-selected-text"></span>
+          <span>✓ 已锁定</span>
+        </div>
+      </section>
+
+      <!-- STEP 2: ZHUHAI SPOTS (MULTI SELECT) -->
+      <section id="section-spots" class="section-block" aria-labelledby="heading-spots">
+        <div class="section-head">
+          <div>
+            <span class="section-step-tag">STEP 02 · ZHUHAI ITINERARY</span>
+            <h2 id="heading-spots" class="section-title">珠海浪漫游玩地点</h2>
+          </div>
+          <span class="section-rule rule-multi">多选多 · 随心勾选</span>
+        </div>
+        <p class="section-lead">海风、灯塔、日落、烟花和海岛，想一起去哪几个都可以全部加入行程</p>
+
+        <div class="filter-bar">
+          <div id="spot-filters" class="filter-pills" role="tablist" aria-label="景点分类筛选"></div>
+          <button id="btn-toggle-all-spots" class="quick-select-btn" type="button">全选</button>
+        </div>
+
+        <div id="spot-list" class="spot-list" role="group" aria-label="珠海可玩地点多选多"></div>
+      </section>
+
+      <!-- STEP 3: OPTIONAL LOVE NOTE -->
+      <section id="section-note" class="section-block" aria-labelledby="heading-note">
+        <div class="section-head">
+          <div>
+            <span class="section-step-tag">OPTIONAL · LITTLE WISH</span>
+            <h2 id="heading-note" class="section-title">给老公的小心愿</h2>
+          </div>
+          <span class="section-rule" style="background: var(--bg-linen); color: var(--ink-muted);">选填</span>
+        </div>
+        <div class="note-card">
+          <div id="note-chips" class="note-chips"></div>
+          <textarea
+            id="wish-note"
+            class="note-input"
+            maxlength="120"
+            placeholder="比如想吃的餐厅口味、想拍的照片风格，或者任何纪念日小要求都可以写这里…"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- STICKY BOTTOM DOCK -->
+      <div class="bottom-dock">
+        <div class="dock-summary">
+          <div id="dock-counts" class="dock-counts">布置 0/1 · 珠海 0 处</div>
+          <div id="dock-sub" class="dock-sub">选好布置和想去的地方就能提交啦</div>
+        </div>
+        <button id="btn-submit" class="dock-submit-btn" type="button">确认纪念日选择</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: CONFIRMATION RECEIPT ==================== -->
+    <section id="view-receipt" class="view receipt-page" aria-label="纪念日确认回执">
+      <div class="receipt-ticket">
+        <div class="receipt-banner">
+          <div class="receipt-status">✦ ANNIVERSARY CONFIRMED ✦</div>
+          <h1 class="receipt-title">纪念日专属约定已生成</h1>
+          <p id="receipt-meta" class="receipt-meta"></p>
+        </div>
+
+        <div class="ticket-divider">
+          <span class="ticket-notch left"></span>
+          <span class="ticket-notch right"></span>
+        </div>
+
+        <div class="receipt-body">
+          <div class="receipt-sec-label">01 · 心仪酒店房间布置（已锁定）</div>
+          <div id="receipt-hotel" class="receipt-hotel-box"></div>
+
+          <div class="receipt-sec-label" style="margin-top: 18px;">
+            02 · 珠海浪漫打卡清单（共 <span id="receipt-spot-count">0</span> 处）
+          </div>
+          <div id="receipt-spots" class="receipt-spots"></div>
+
+          <div id="receipt-note-wrap" style="display: none;">
+            <div class="receipt-sec-label" style="margin-top: 18px;">03 · 给老公的小心愿</div>
+            <div id="receipt-note" class="receipt-note-box"></div>
+          </div>
+
+          <div class="receipt-actions">
+            <button id="btn-copy-result" class="btn-primary" type="button">一键复制结果发给老公</button>
+            <div class="btn-secondary-row">
+              <button id="btn-save-receipt-poster" class="btn-ghost" type="button">保存纪念日海报</button>
+              <button id="btn-copy-result-link" class="btn-ghost" type="button">复制结果链接</button>
+            </div>
+            <div class="btn-secondary-row">
+              <button id="btn-edit-choice" class="btn-ghost" type="button">修改选择</button>
+              <button id="btn-receipt-to-cover" class="btn-ghost" type="button">回到二维码封面</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== HOTEL LIGHTBOX MODAL ==================== -->
+  <div id="modal-lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="modal-panel">
+      <img id="lb-img" class="modal-photo" alt="" />
+      <div class="modal-body">
+        <div id="lb-tag" class="hotel-tag"></div>
+        <h3 id="lb-title" class="modal-title"></h3>
+        <p id="lb-desc" class="modal-desc"></p>
+        <div class="btn-secondary-row">
+          <button id="lb-close" class="btn-ghost" type="button">先再看看</button>
+          <button id="lb-pick" class="btn-primary" type="button" style="padding: 10px 14px; font-size: 13.5px;">就选这款布置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== POSTER PREVIEW MODAL (WECHAT LONG-PRESS SAVE) ==================== -->
+  <div id="modal-poster" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title">
+    <div class="modal-panel">
+      <div class="modal-body">
+        <h3 id="poster-modal-title" class="modal-title" style="text-align:center; margin-bottom:10px;">专属海报已生成</h3>
+        <img id="poster-preview-img" class="poster-preview-img" alt="可长按保存的纪念日海报" />
+        <p class="poster-tip">微信内请长按上方图片保存相册，或直接转发给另一半</p>
+        <div class="btn-secondary-row">
+          <button id="poster-close" class="btn-ghost" type="button">关闭</button>
+          <a id="poster-download" class="btn-primary" download="zhuhai-anniversary-poster.png" style="padding: 10px 14px; font-size: 13.5px; text-decoration: none;">下载原图</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MANUAL COPY FALLBACK MODAL ==================== -->
+  <div id="modal-copy" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="copy-modal-title">
+    <div class="modal-panel">
+      <div class="modal-body">
+        <h3 id="copy-modal-title" class="modal-title">长按全选复制发给老公</h3>
+        <textarea id="copy-fallback-text" class="copy-textarea" readonly></textarea>
+        <button id="copy-modal-close" class="btn-primary" type="button">我复制好了</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/qrcode.js"></script>
+  <script src="assets/js/qrcode_UTF8.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
